@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PISTON ENGINE — 3D Model Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HUD overlay -->
+  <div class="hud-overlay">
+
+    <header class="hud-header">
+      <div class="brand">
+        <span class="brand-tag">REF#</span>
+        <span class="brand-id">MCH-4001</span>
+      </div>
+      <div class="title-block">
+        <h1 class="title">PISTON ENGINE</h1>
+        <p class="subtitle">SINGLE-CYLINDER ASSEMBLY — SECTION VIEW</p>
+      </div>
+      <div class="status-block">
+        <div class="status-dot"></div>
+        <span class="status-text">RENDER ACTIVE</span>
+      </div>
+    </header>
+
+    <!-- Left panel -->
+    <aside class="panel panel-left">
+      <div class="panel-label">COMPONENTS</div>
+      <ul class="component-list">
+        <li class="comp-item active" data-part="piston">
+          <span class="comp-dot"></span>
+          <span class="comp-name">Piston Crown</span>
+          <span class="comp-mat">AL 6061</span>
+        </li>
+        <li class="comp-item" data-part="rings">
+          <span class="comp-dot"></span>
+          <span class="comp-name">Piston Rings ×3</span>
+          <span class="comp-mat">CAST IRON</span>
+        </li>
+        <li class="comp-item" data-part="pin">
+          <span class="comp-dot"></span>
+          <span class="comp-name">Wrist Pin</span>
+          <span class="comp-mat">STEEL 8620</span>
+        </li>
+        <li class="comp-item" data-part="rod">
+          <span class="comp-dot"></span>
+          <span class="comp-name">Connecting Rod</span>
+          <span class="comp-mat">FORGED STEEL</span>
+        </li>
+        <li class="comp-item" data-part="crank">
+          <span class="comp-dot"></span>
+          <span class="comp-name">Crankshaft</span>
+          <span class="comp-mat">ALLOY STEEL</span>
+        </li>
+        <li class="comp-item" data-part="cylinder">
+          <span class="comp-dot"></span>
+          <span class="comp-name">Cylinder Wall</span>
+          <span class="comp-mat">CAST IRON</span>
+        </li>
+      </ul>
+
+      <div class="spec-block">
+        <div class="panel-label">SPECIFICATIONS</div>
+        <div class="spec-row"><span>BORE</span><span>86 mm</span></div>
+        <div class="spec-row"><span>STROKE</span><span>86 mm</span></div>
+        <div class="spec-row"><span>DISPLACEMENT</span><span>499 cc</span></div>
+        <div class="spec-row"><span>COMPRESSION</span><span>11.5 : 1</span></div>
+        <div class="spec-row"><span>MAX RPM</span><span>10,500</span></div>
+      </div>
+    </aside>
+
+    <!-- Right panel -->
+    <aside class="panel panel-right">
+      <div class="panel-label">VIEW CONTROLS</div>
+      <div class="controls-group">
+        <button class="ctrl-btn" id="btnExplode">EXPLODE VIEW</button>
+        <button class="ctrl-btn" id="btnAnimate">ANIMATE</button>
+        <button class="ctrl-btn" id="btnWireframe">WIREFRAME</button>
+        <button class="ctrl-btn" id="btnReset">RESET VIEW</button>
+      </div>
+
+      <div class="panel-label" style="margin-top:24px">LIGHTING</div>
+      <div class="slider-group">
+        <label class="slider-label">INTENSITY<span id="lightVal">1.5</span></label>
+        <input type="range" class="slider" id="lightSlider" min="0.2" max="3" step="0.1" value="1.5" />
+      </div>
+      <div class="slider-group">
+        <label class="slider-label">ENV ROTATION<span id="envVal">0°</span></label>
+        <input type="range" class="slider" id="envSlider" min="0" max="360" step="1" value="0" />
+      </div>
+      <div class="slider-group">
+        <label class="slider-label">CAMERA FOV<span id="fovVal">45°</span></label>
+        <input type="range" class="slider" id="fovSlider" min="20" max="90" step="1" value="45" />
+      </div>
+
+      <div class="panel-label" style="margin-top:24px">MATERIALS</div>
+      <div class="mat-swatches">
+        <div class="swatch active" data-theme="steel" style="background:#8fa0b0" title="Steel"></div>
+        <div class="swatch" data-theme="copper" style="background:#b87333" title="Copper"></div>
+        <div class="swatch" data-theme="carbon" style="background:#2a2a2a" title="Carbon"></div>
+        <div class="swatch" data-theme="chrome" style="background:#d4d8e0" title="Chrome"></div>
+        <div class="swatch" data-theme="gold" style="background:#cfb53b" title="Gold"></div>
+      </div>
+
+      <div class="panel-label" style="margin-top:24px">TELEMETRY</div>
+      <div class="telem-row">
+        <span class="telem-key">CRANK ANGLE</span>
+        <span class="telem-val" id="crankAngle">000°</span>
+      </div>
+      <div class="telem-row">
+        <span class="telem-key">PISTON POS</span>
+        <span class="telem-val" id="pistonPos">TDC</span>
+      </div>
+      <div class="telem-row">
+        <span class="telem-key">RENDER FPS</span>
+        <span class="telem-val" id="fpsCounter">60</span>
+      </div>
+      <div class="telem-row">
+        <span class="telem-key">POLYS</span>
+        <span class="telem-val" id="polyCount">—</span>
+      </div>
+    </aside>
+
+    <!-- Bottom bar -->
+    <footer class="hud-footer">
+      <div class="footer-col">
+        <span class="footer-label">DRAG</span> Orbit
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">SCROLL</span> Zoom
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">RIGHT DRAG</span> Pan
+      </div>
+      <div class="footer-sep"></div>
+      <div class="footer-col">
+        <span class="footer-label">AUTHOR</span> Mechanical Design Studio
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">ENGINE</span> Three.js r128
+      </div>
+      <div class="footer-col render-badge">
+        <span class="footer-label">MODE</span> <span id="renderMode">PBR SOLID</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Three.js canvas container -->
+  <div id="canvas-container"></div>
+
+  <!-- Loading screen -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">MCH</div>
+      <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+      <div class="loader-text" id="loaderText">INITIALISING RENDERER…</div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
